@@ -203,12 +203,12 @@ class PaymentHelper extends AbstractHelper
             $rootCategoryId       = $this->storeManager->getStore()->getRootCategoryId();
             $categories           = [];
             foreach ($categoriesCollection as $category) {
-                if ($category->getId() != $rootCategoryId) {
+                if ($category->getId() != $rootCategoryId && trim((string)$category->getName()) !== '') {
                     $categories[] = $category->getName();
                 }
             }
 
-            return implode(', ', $categories);
+            return $categories ? implode(', ', $categories) : 'Other';
 
         } catch (LocalizedException $exception) {
             $this->logger->error('An error occurred during checkout: ' . $exception->getMessage());
